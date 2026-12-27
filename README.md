@@ -12,7 +12,7 @@ source ~/.bashrc
 tesla
 ```
 
-The installer creates an isolated environment and a `tesla` alias in `~/.bashrc`. New Bash terminals can run it from any directory. The dashboard shows the saved report on launch. Open Models, Keys, or Proxy using the sidebar or `F2`, `F3`, and `F4`. Press `F5` to scan, `F6` to reload the latest saved report, or `F10` to quit. Filter results in the dashboard without rerunning a scan. Start and stop a dashboard-managed proxy from the Proxy page.
+The installer creates an isolated environment and a `tesla` alias in `~/.bashrc`. New Bash terminals can run it from any directory. The terminal menu lets you run a scan, see the latest report, add or list keys, and start the local proxy.
 
 The same alias also accepts subcommands for direct use in the terminal.
 
@@ -39,7 +39,7 @@ Probes run sequentially with a delay. Tesla honors `Retry-After`, stops the scan
 
 ## Proxy and keys
 
-- OpenAI-compatible clients can use the base URL shown on the Proxy page. Tesla prefers port 8080 and can choose another loopback port if needed. A proxy started from the dashboard closes with the dashboard. `tesla serve` starts a standalone foreground proxy. `/v1/models` returns the live catalog. `/v1/chat/completions` supports streaming, and the proxy keeps its legacy `/api/tags`, `/api/show`, and compatibility routes.
+- The proxy runs in the foreground. Its default base URL is `http://127.0.0.1:8080/v1`. Choose another port in the menu or use `tesla serve --port 8081`. `/v1/models` returns the live catalog. `/v1/chat/completions` supports streaming, and the proxy keeps its legacy `/api/tags`, `/api/show`, and compatibility routes.
 - Add keys through `add-key`. Tesla writes them to the local `.env` with owner-only permissions and reloads configuration on subsequent inference requests. Existing `NVIDIA_API_KEY`, numbered `NVIDIA_API_KEY_2` variables, and `DISABLED_KEYS` continue to work. Shell variables take precedence over `.env`.
 - Requests begin with an active key in round-robin order. NVIDIA HTTP 401 responses remove that credential from the current server's pool and allow another configured key to be tried. HTTP 403, 404, and 429 pass through to the client. Request logs record key slot numbers and timing.
 - Keep the proxy on loopback. Clients that can reach its listening address can submit requests using your configured NVIDIA credentials.

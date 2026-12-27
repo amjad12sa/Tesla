@@ -22,6 +22,14 @@ STYLES = {
     "DEGRADED": "bold yellow", "UNSUPPORTED": "dim", "NOT TESTED": "dim", "LEGACY OK": "green",
 }
 console = Console()
+BANNER = (
+    "████████╗███████╗███████╗██╗      █████╗",
+    "╚══██╔══╝██╔════╝██╔════╝██║     ██╔══██╗",
+    "   ██║   █████╗  ███████╗██║     ███████║",
+    "   ██║   ██╔══╝  ╚════██║██║     ██╔══██║",
+    "   ██║   ███████╗███████║███████╗██║  ██║",
+    "   ╚═╝   ╚══════╝╚══════╝╚══════╝╚═╝  ╚═╝",
+)
 
 
 def display_report(report):
@@ -108,6 +116,47 @@ def run_action(action):
         return 1
 
 
+def menu():
+    colors = ("#34d6ff", "#35e8de", "#52f1bd", "#74f69f", "#a1fa87", "#c2fb77")
+    console.print()
+    for line, color in zip(BANNER, colors):
+        console.print(Text(line, style=f"bold {color}"))
+
+    options = {
+        "1": ("Scan NVIDIA models", scan),
+        "2": ("Show latest scan", last),
+        "3": ("Add NVIDIA key", save_key),
+        "4": ("List key slots", keys),
+        "5": ("Start proxy", serve_from_menu),
+    }
+    while True:
+        console.print()
+        for number, (label, _) in options.items():
+            console.print(f"[bright_cyan]{number}[/]  {label}")
+        console.print("[dim]0  Exit[/]")
+        choice = console.input("[bold bright_green]tesla > [/]").strip()
+        if choice == "0":
+            return 0
+        if choice in options:
+            run_action(options[choice][1])
+        else:
+            console.print("[yellow]Choose a number from 0 to 5.[/]")
+
+
+def serve_from_menu():
+    value = input("Local port [8080]: ").strip()
+    if value and (not value.isascii() or not value.isdecimal() or len(value) > 5):
+        raise ValueError("Choose a port from 1 to 65535.")
+    port = int(value) if value else 8080
+    if not 1 <= port <= 65535:
+        raise ValueError("Choose a port from 1 to 65535.")
+    try:
+        proxy.serve(port)
+    except SystemExit as exc:
+        if exc.code:
+            raise ValueError(f"Could not start the proxy on port {port}.") from None
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="tesla", description="Tesla · NVIDIA proxy console")
     commands = parser.add_subparsers(dest="command")
@@ -127,10 +176,7 @@ def main(argv=None):
         return 0
 
     if args.command is None:
-        from tesla_ui import TeslaApp
-
-        TeslaApp().run()
-        return 0
+        return menu()
 
     if args.command == "scan":
         return run_action(lambda: scan(args.port, args.filter))
