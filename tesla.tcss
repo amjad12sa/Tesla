@@ -1,0 +1,331 @@
+$back: #0a100e;
+$tesla-panel: #111a17;
+$raised: #182520;
+$line: #2b4238;
+$ink: #dfefe8;
+$muted: #8ca69b;
+$mint: #80f7be;
+
+Screen {
+    background: $back;
+    color: $ink;
+}
+
+#masthead {
+    height: 3;
+    padding: 0 2;
+    background: $tesla-panel;
+    border-bottom: solid $line;
+    align-vertical: middle;
+}
+
+#brand {
+    width: auto;
+    margin-right: 2;
+    text-style: bold;
+    color: $mint;
+}
+
+#scope {
+    width: 1fr;
+    color: $muted;
+}
+
+#uplink {
+    width: auto;
+    text-style: bold;
+}
+
+#body {
+    height: 1fr;
+}
+
+#navigation {
+    width: 19;
+    height: 1fr;
+    padding: 1;
+    border-right: solid $line;
+    background: $tesla-panel;
+}
+
+.nav {
+    width: 1fr;
+    height: 3;
+    color: $muted;
+    background: $tesla-panel;
+    border: none;
+    content-align: left middle;
+    padding: 0 1;
+}
+
+.nav.current {
+    color: $mint;
+    border-left: solid $mint;
+    background: $raised;
+    text-style: bold;
+}
+
+.nav:hover, .nav:focus {
+    background: $raised;
+    color: $ink;
+}
+
+#slot-count {
+    dock: bottom;
+    height: 2;
+    color: $muted;
+    padding: 0 1;
+}
+
+#views {
+    width: 1fr;
+    height: 1fr;
+}
+
+.view {
+    height: 1fr;
+    padding: 1 2 0 2;
+}
+
+.view-title {
+    height: 1;
+    color: $ink;
+    text-style: bold;
+}
+
+#metrics {
+    height: 3;
+    margin-top: 1;
+}
+
+.metric {
+    width: 1fr;
+    height: 3;
+    padding: 0 1;
+    margin-right: 1;
+    background: $tesla-panel;
+    border-left: solid $line;
+    align-vertical: middle;
+}
+
+.metric-attention {
+    margin-right: 0;
+}
+
+.metric-value {
+    width: auto;
+    margin-right: 1;
+    color: $ink;
+    text-style: bold;
+}
+
+.metric-online {
+    border-left: solid $mint;
+}
+
+.metric-online .metric-value {
+    color: $mint;
+}
+
+.metric-attention .metric-value {
+    color: #ffc27c;
+}
+
+.metric-name, .secondary {
+    color: $muted;
+}
+
+.actions {
+    height: 3;
+    margin-top: 1;
+    align-vertical: middle;
+}
+
+Button {
+    width: auto;
+    min-width: 8;
+    padding: 0 1;
+    margin-right: 1;
+    height: 3;
+    background: $tesla-panel;
+    color: $ink;
+    border: tall $line;
+}
+
+Button.primary {
+    background: $mint;
+    color: $back;
+    border: tall $mint;
+    text-style: bold;
+}
+
+Button:hover, Button:focus, Button.primary:hover, Button.primary:focus {
+    background: $raised;
+    color: $mint;
+    border: tall $mint;
+}
+
+Button.nav:hover, Button.nav:focus {
+    border: none;
+}
+
+Button.nav.current:hover, Button.nav.current:focus {
+    border-left: solid $mint;
+}
+
+Input {
+    height: 3;
+    border: tall $line;
+    background: $tesla-panel;
+    color: $ink;
+}
+
+Input:focus {
+    border: tall $mint;
+}
+
+Input > .input--placeholder {
+    color: $muted;
+}
+
+#result-search {
+    width: 1fr;
+}
+
+#scan-status {
+    height: 1;
+    margin: 1 0 0 0;
+    color: $muted;
+}
+
+#scan-progress {
+    height: 1;
+    width: 1fr;
+    margin: 0 0 1 0;
+}
+
+#scan-progress Bar {
+    width: 1fr;
+}
+
+Bar > .bar--bar, Bar > .bar--complete {
+    color: $mint;
+    background: $line;
+}
+
+DataTable {
+    height: 1fr;
+    margin-top: 1;
+    background: $tesla-panel;
+    color: $ink;
+    border: solid $line;
+    scrollbar-color: $line;
+    scrollbar-background: $tesla-panel;
+}
+
+DataTable:focus {
+    border: solid #456757;
+}
+
+DataTable > .datatable--header {
+    background: $raised;
+    color: $mint;
+    text-style: bold;
+}
+
+DataTable > .datatable--odd-row {
+    background: $tesla-panel;
+}
+
+DataTable > .datatable--even-row {
+    background: #14201b;
+}
+
+DataTable > .datatable--cursor {
+    background: #294638;
+    color: $ink;
+}
+
+#model-detail {
+    height: 1;
+    color: $muted;
+}
+
+#key-summary {
+    width: 1fr;
+    color: $muted;
+}
+
+#connection {
+    height: 7;
+    margin-top: 1;
+    padding: 1 2;
+    border: solid $line;
+    background: $tesla-panel;
+}
+
+#connection-title {
+    color: $ink;
+    text-style: bold;
+}
+
+#connection-url {
+    color: $mint;
+}
+
+#connection-note {
+    color: $muted;
+}
+
+Footer {
+    background: $tesla-panel;
+    color: $muted;
+}
+
+Footer > .footer--key {
+    color: $mint;
+}
+
+AddKeyScreen {
+    align: center middle;
+    background: #000000 65%;
+}
+
+#key-dialog {
+    width: 54;
+    max-width: 95%;
+    height: auto;
+    padding: 1 2;
+    background: $tesla-panel;
+    border: solid $mint;
+}
+
+#secret {
+    margin-top: 1;
+}
+
+#key-error {
+    height: auto;
+    color: #ff8c9a;
+}
+
+.compact #navigation {
+    width: 15;
+}
+
+.compact .view {
+    padding: 0 1;
+}
+
+.compact #masthead {
+    height: 2;
+    padding: 0 1;
+}
+
+.compact #metrics, .compact .metric {
+    height: 2;
+}
+
+.compact #metrics, .compact .actions, .compact #scan-status, .compact DataTable {
+    margin-top: 0;
+}
